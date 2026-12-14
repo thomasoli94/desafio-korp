@@ -1,0 +1,70 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="200",method="GET"}'
+        values: '0+5880x65'
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="503",method="GET"}'
+        values: '0+120x65'
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: KorpAvailabilityFastBurn
+        exp_alerts:
+          - exp_labels:
+              severity: page
+            exp_annotations:
+              summary: Korp availability budget burning quickly
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="200",method="GET"}'
+        values: '0+5940x365'
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="503",method="GET"}'
+        values: '0+60x365'
+    alert_rule_test:
+      - eval_time: 365m
+        alertname: KorpAvailabilitySustainedBurn
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+            exp_annotations:
+              summary: Korp availability budget burning sustainably
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="200",method="GET"}'
+        values: '0+6000x65'
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: KorpAvailabilityFastBurn
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="200",method="GET"}'
+        values: '0+6000x60 365400+5400x2'
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="503",method="GET"}'
+        values: '0+0x60 600+600x2'
+    alert_rule_test:
+      - eval_time: 63m
+        alertname: KorpAvailabilityFastBurn
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="200",method="GET"}'
+        values: '0+0x65'
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="503",method="GET"}'
+        values: '0+1x65'
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: KorpAvailabilityFastBurn
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="200",method="GET"}'
+        values: '0+0x65'
+      - series: 'http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status="503",method="GET"}'
+        values: '0+0x65'
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: KorpAvailabilityFastBurn
+        exp_alerts: []

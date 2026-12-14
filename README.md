@@ -8,6 +8,9 @@ Solução completa do desafio técnico: serviço HTTP em Go, containerização c
 
 > **English summary:** Go HTTP service with an NGINX reverse proxy, Prometheus metrics, a provisioned Grafana dashboard, and Ansible setup. The README includes architecture and local verification steps.
 
+
+**Novo laboratório:** [SLO de disponibilidade e alertas por orçamento de erro](slo/) com regras Prometheus, seis cenários de teste e runbook.
+
 ---
 
 ## Sumário

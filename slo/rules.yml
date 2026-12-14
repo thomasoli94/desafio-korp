@@ -1,0 +1,50 @@
+groups:
+  - name: korp_availability
+    interval: 1m
+    rules:
+      - record: korp:http_error_ratio:5m
+        expr: |
+          (
+            sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status=~"5.."}[5m]))
+            or (0 * sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[5m])))
+          )
+          / sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[5m]))
+      - record: korp:http_error_ratio:30m
+        expr: |
+          (
+            sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status=~"5.."}[30m]))
+            or (0 * sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[30m])))
+          )
+          / sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[30m]))
+      - record: korp:http_error_ratio:1h
+        expr: |
+          (
+            sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status=~"5.."}[1h]))
+            or (0 * sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[1h])))
+          )
+          / sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[1h]))
+      - record: korp:http_error_ratio:6h
+        expr: |
+          (
+            sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp",status=~"5.."}[6h]))
+            or (0 * sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[6h])))
+          )
+          / sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[6h]))
+      - alert: KorpAvailabilityFastBurn
+        expr: |
+          (korp:http_error_ratio:5m > 0.0144)
+          and (korp:http_error_ratio:1h > 0.0144)
+          and (sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[5m])) >= 1)
+        labels:
+          severity: page
+        annotations:
+          summary: Korp availability budget burning quickly
+      - alert: KorpAvailabilitySustainedBurn
+        expr: |
+          (korp:http_error_ratio:30m > 0.006)
+          and (korp:http_error_ratio:6h > 0.006)
+          and (sum(rate(http_requests_total{job="http-server-projeto-korp",path="/projeto-korp"}[5m])) >= 1)
+        labels:
+          severity: ticket
+        annotations:
+          summary: Korp availability budget burning sustainably
