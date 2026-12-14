@@ -4,6 +4,10 @@ Solução completa do desafio técnico: serviço HTTP em Go, containerização c
 
 > **TL;DR** — Rode `cd ansible && ansible-playbook site.yml --ask-become-pass` em um Ubuntu 22.04/24.04 limpo. O ambiente sobe sozinho e a validação HTTP é exibida no console no final.
 
+> **Escopo:** desafio técnico de laboratório. Comece pela arquitetura e pela validação do endpoint e das métricas. Para um exercício de recuperação de deploy, veja o [laboratório de rollout e rollback](https://github.com/thomasoli94/homelab-kind-terraform-kubernetes/tree/main/labs/sre-rollout).
+
+> **English summary:** Go HTTP service with an NGINX reverse proxy, Prometheus metrics, a provisioned Grafana dashboard, and Ansible setup. The README includes architecture and local verification steps.
+
 ---
 
 ## Sumário
@@ -47,11 +51,11 @@ Toda a comunicação inter-container acontece na bridge `projeto-korp-net`. O ho
 
 | Componente | Versão | Por quê |
 |---|---|---|
-| Go | 1.23-alpine | LTS atual, alpine pra build enxuto |
+| Go | 1.23-alpine | Versão usada no build deste laboratório |
 | `prometheus/client_golang` | 1.20.5 | Lib oficial, padrão de mercado |
-| Imagem runtime | distroless/static | ~2MB, sem shell, sem CVEs de pacotes |
-| NGINX | 1.27-alpine | LTS, alpine reduz superfície |
-| Prometheus | 2.54.1 | Última estável da série 2.x |
+| Imagem runtime | distroless/static | Runtime mínimo, sem shell; ainda requer análise de vulnerabilidades |
+| NGINX | 1.27-alpine | Versão usada no proxy deste laboratório |
+| Prometheus | 2.54.1 | Versão usada na coleta de métricas deste laboratório |
 | Grafana | 11.2.0 | Provisionamento de dashboards estável |
 | Ansible | 2.14+ | Padrão da indústria pra IaC procedural |
 
